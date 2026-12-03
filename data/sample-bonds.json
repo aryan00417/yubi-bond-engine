@@ -1,0 +1,7 @@
+[
+  { "label": "Govt-style 4.5% semi, ACT/ACT-ICMA", "spec": { "id": "GOV-2034", "couponRate": 0.045, "frequency": 2, "dayCount": "ACT/ACT-ICMA", "issueDate": "2024-05-15", "maturityDate": "2034-05-15" }, "settle": "2026-12-04", "yield": 0.0425 },
+  { "label": "Corporate 7.25% semi, 30/360US, month-end maturity", "spec": { "id": "CORP-2031", "couponRate": 0.0725, "frequency": 2, "dayCount": "30/360US", "issueDate": "2021-08-31", "maturityDate": "2031-08-31" }, "settle": "2026-12-04", "cleanPrice": 101.35 },
+  { "label": "NCD 9.1% quarterly, ACT/365F, Saturday maturity", "spec": { "id": "NCD-2028", "couponRate": 0.091, "frequency": 4, "dayCount": "ACT/365F", "issueDate": "2025-03-01", "maturityDate": "2028-09-30" }, "settle": "2026-12-04", "yield": 0.0975 },
+  { "label": "Zero-coupon (annual compounding)", "spec": { "id": "ZCB-2029", "couponRate": 0, "frequency": 1, "dayCount": "ACT/ACT-ISDA", "issueDate": "2024-01-10", "maturityDate": "2029-01-10" }, "settle": "2026-12-04", "yield": 0.07 },
+  { "label": "Short first stub, 6% semi, 30E/360", "spec": { "id": "STUB-2030", "couponRate": 0.06, "frequency": 2, "dayCount": "30E/360", "issueDate": "2026-10-20", "maturityDate": "2030-06-30" }, "settle": "2026-12-04", "yield": 0.058 }
+]
