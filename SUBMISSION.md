@@ -3,7 +3,7 @@
 **Candidate Name:** Aryan
 **Institution & Roll Identifier:** VIT Vellore | 23BBS0116
 **GitHub Repository Link:** https://github.com/aryan00417/yubi-bond-engine
-**Target Commit Hash:** <SHA>
+**Target Commit Hash:** 273589572c4ecc70510d9c13aceff969e781b038
 
 ## 1. Problem Definition
 Price fixed-income instruments deterministically from term sheets: coupon schedules, day-count fractions, accrued interest, yield/price conversion, risk, curve pricing, and a demand (price-elasticity) model for quoting. Same input must give bit-identical output; invalid input must fail with typed errors, never wrong numbers.
