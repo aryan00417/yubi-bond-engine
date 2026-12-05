@@ -38,7 +38,7 @@ data/sample-bonds.json sample evaluation data
 - Accrual on **unadjusted** dates; payment on business-day-adjusted dates.
 - All amounts per 100 par. Dates are `YYYY-MM-DD` strings at the boundary, integer days inside.
 
-## REST API (`npm run serve`)
+## Web UI and REST API (`npm run serve`, then open http://localhost:3000)
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -54,4 +54,4 @@ Errors: 400 invalid input, 422 valid input but unpriceable, 413 oversized body, 
 
 ## Roadmap
 
-Phase 3: React UI, benchmarks, SUBMISSION.md write-up.
+Done: engine, curve, elasticity, API, UI, write-up (see SUBMISSION.md).

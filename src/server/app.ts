@@ -1,4 +1,5 @@
 import http from "node:http";
+import { readFileSync } from "node:fs";
 import { EngineError } from "../core/errors.js";
 import { parseBond } from "../core/bond.js";
 import { parseISO } from "../core/date.js";
@@ -82,6 +83,20 @@ const routes: Record<string, Record<string, Handler>> = {
   },
 };
 
+// Static UI: exact-match whitelist, so path traversal is impossible by construction.
+const STATIC: Record<string, [string, string]> = {
+  "/": ["index.html", "text/html; charset=utf-8"],
+  "/app.js": ["app.js", "text/javascript; charset=utf-8"],
+  "/styles.css": ["styles.css", "text/css; charset=utf-8"],
+};
+function loadStatic(): Map<string, { type: string; body: Buffer }> {
+  const m = new Map<string, { type: string; body: Buffer }>();
+  for (const [path, [file, type]] of Object.entries(STATIC)) {
+    try { m.set(path, { type, body: readFileSync(new URL(`../../ui/${file}`, import.meta.url)) }); } catch { /* UI optional */ }
+  }
+  return m;
+}
+
 const CLIENT_ERRORS = new Set(["INVALID_DATE", "INVALID_SPEC", "INVALID_YIELD", "INVALID_CURVE", "INVALID_OBSERVATIONS"]);
 
 async function readJson(req: http.IncomingMessage): Promise<Record<string, unknown>> {
@@ -115,9 +130,20 @@ function send(res: http.ServerResponse, status: number, payload: unknown) {
 }
 
 export function createServer(): http.Server {
+  const assets = loadStatic();
   return http.createServer(async (req, res) => {
     try {
       const path = (req.url ?? "/").split("?")[0]!;
+      const asset = req.method === "GET" ? assets.get(path) : undefined;
+      if (asset) {
+        res.writeHead(200, {
+          "Content-Type": asset.type,
+          "Content-Length": asset.body.length,
+          "X-Content-Type-Options": "nosniff",
+          "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'",
+        });
+        return void res.end(asset.body);
+      }
       if (req.method === "OPTIONS") return send(res, 204, {});
       const route = routes[path];
       if (!route) throw new HttpError(404, `no route ${path}`);

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bond Pricing Engine</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><span class="name">Bond Pricing Engine</span><span class="tag">Yubi Challenge &middot; Problem 1</span></div>
+      <nav id="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" data-tab="price" aria-selected="true">Price &amp; risk</button>
+        <button role="tab" data-tab="curve" aria-selected="false">Curve &amp; z-spread</button>
+        <button role="tab" data-tab="elast" aria-selected="false">Demand elasticity</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap"><div id="error" class="notice" role="alert" hidden></div></div>
+
+  <main class="wrap">
+    <section id="tab-price" role="tabpanel" class="layout">
+      <form id="price-form" class="side" autocomplete="off">
+        <label class="field">Preset <select id="preset"></select></label>
+        <h2>Instrument</h2>
+        <div class="fields">
+          <label class="field span2">Identifier <input id="f-id"></label>
+          <label class="field">Coupon, % <input id="f-coupon" type="number" step="0.0001"></label>
+          <label class="field">Payments / year <select id="f-freq"><option>1</option><option>2</option><option>4</option><option>12</option></select></label>
+          <label class="field span2">Day count <select id="f-dc"></select></label>
+          <label class="field">Issue <input id="f-issue" type="date"></label>
+          <label class="field">Maturity <input id="f-mat" type="date"></label>
+        </div>
+        <h2>Valuation</h2>
+        <div class="fields">
+          <label class="field span2">Settlement <input id="f-settle" type="date"></label>
+          <label class="field">Given <select id="f-mode"><option value="yield">Yield, %</option><option value="price">Clean price</option></select></label>
+          <label class="field">Value <input id="f-value" type="number" step="0.0001"></label>
+        </div>
+        <button id="go-price" class="primary" type="submit">Price bond</button>
+      </form>
+      <div class="content">
+        <div id="metrics" class="summary"></div>
+        <section class="block"><h2>Price against yield</h2><svg id="chart-py" viewBox="0 0 520 280" role="img" aria-label="Clean price against yield"></svg></section>
+        <section class="block"><h2>Remaining cash flows</h2><div class="scroll"><table id="cf"></table></div></section>
+      </div>
+    </section>
+
+    <section id="tab-curve" role="tabpanel" class="layout" hidden>
+      <form id="curve-form" class="side" autocomplete="off">
+        <p class="note">Bond and settlement come from the first tab. Curve valuation date: <strong id="c-val"></strong></p>
+        <h2>Curve</h2>
+        <label class="field">Interpolation <select id="c-interp"><option>LOG_LINEAR_DF</option><option>LINEAR_ZERO</option></select></label>
+        <label class="field">Zero rates <span class="hint">tenor in years, rate in %, one per line</span>
+          <textarea id="c-points" rows="10" spellcheck="false"></textarea></label>
+        <h2>Target</h2>
+        <div class="fields">
+          <label class="field span2">Market clean price <span class="hint">leave blank to price at a spread</span><input id="c-price" type="number" step="0.0001"></label>
+          <label class="field span2">Z-spread, bp <input id="c-z" type="number" step="0.01" value="0"></label>
+        </div>
+        <button id="go-curve" class="primary" type="submit">Run curve pricing</button>
+      </form>
+      <div class="content"><div id="curve-out" class="summary"></div></div>
+    </section>
+
+    <section id="tab-elast" role="tabpanel" class="layout" hidden>
+      <form id="elast-form" class="side" autocomplete="off">
+        <h2>Observations</h2>
+        <label class="field">Price, quantity <span class="hint">one pair per line</span>
+          <textarea id="e-obs" rows="12" spellcheck="false"></textarea></label>
+        <h2>Quoting</h2>
+        <div class="fields">
+          <label class="field">Marginal cost <input id="e-cost" type="number" step="0.01" value="99.2"></label>
+          <label class="field">Price change, % <input id="e-dp" type="number" step="0.1" value="1"></label>
+        </div>
+        <button id="go-elast" class="primary" type="submit">Fit elasticity</button>
+      </form>
+      <div class="content">
+        <div id="elast-out" class="summary"></div>
+        <section class="block"><h2>Fitted demand curve</h2><svg id="chart-el" viewBox="0 0 520 280" role="img" aria-label="Quantity against price"></svg></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">All figures per 100 of par &middot; street (SIFMA) yield convention &middot; accrual on unadjusted dates</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
