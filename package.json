@@ -1,12 +1,15 @@
 {
   "name": "yubi-challenge-bond-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Problem 1 - High-Precision Bond Pricing Engine (Yubi Engineering Campus Challenge)",
   "type": "module",
-  "engines": { "node": ">=20.11.0" },
+  "engines": {
+    "node": ">=20.11.0"
+  },
   "scripts": {
     "demo": "tsx src/cli/demo.ts",
+    "serve": "tsx src/server/main.ts",
     "test": "node --import tsx --test \"tests/**/*.test.ts\"",
     "bench": "tsx src/cli/bench.ts",
     "typecheck": "tsc --noEmit"

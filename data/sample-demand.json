@@ -1,0 +1,101 @@
+{
+  "marginalCost": 99.2,
+  "observations": [
+    {
+      "price": 99,
+      "quantity": 9067
+    },
+    {
+      "price": 99.08,
+      "quantity": 8814
+    },
+    {
+      "price": 99.16,
+      "quantity": 8322
+    },
+    {
+      "price": 99.24,
+      "quantity": 8004
+    },
+    {
+      "price": 99.32,
+      "quantity": 7428
+    },
+    {
+      "price": 99.4,
+      "quantity": 7251
+    },
+    {
+      "price": 99.48,
+      "quantity": 6808
+    },
+    {
+      "price": 99.56,
+      "quantity": 6428
+    },
+    {
+      "price": 99.64,
+      "quantity": 6128
+    },
+    {
+      "price": 99.72,
+      "quantity": 6003
+    },
+    {
+      "price": 99.8,
+      "quantity": 5719
+    },
+    {
+      "price": 99.88,
+      "quantity": 5379
+    },
+    {
+      "price": 99.96,
+      "quantity": 5114
+    },
+    {
+      "price": 100.04,
+      "quantity": 4888
+    },
+    {
+      "price": 100.12,
+      "quantity": 4668
+    },
+    {
+      "price": 100.2,
+      "quantity": 4472
+    },
+    {
+      "price": 100.28,
+      "quantity": 4263
+    },
+    {
+      "price": 100.36,
+      "quantity": 4020
+    },
+    {
+      "price": 100.44,
+      "quantity": 3839
+    },
+    {
+      "price": 100.52,
+      "quantity": 3702
+    },
+    {
+      "price": 100.6,
+      "quantity": 3478
+    },
+    {
+      "price": 100.68,
+      "quantity": 3328
+    },
+    {
+      "price": 100.76,
+      "quantity": 3136
+    },
+    {
+      "price": 100.84,
+      "quantity": 3050
+    }
+  ]
+}

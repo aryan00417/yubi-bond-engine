@@ -1,0 +1,42 @@
+{
+  "valuationDate": "2026-12-04",
+  "interpolation": "LOG_LINEAR_DF",
+  "points": [
+    {
+      "tenorYears": 0.25,
+      "zeroRate": 0.0525
+    },
+    {
+      "tenorYears": 0.5,
+      "zeroRate": 0.0535
+    },
+    {
+      "tenorYears": 1,
+      "zeroRate": 0.055
+    },
+    {
+      "tenorYears": 2,
+      "zeroRate": 0.0565
+    },
+    {
+      "tenorYears": 3,
+      "zeroRate": 0.058
+    },
+    {
+      "tenorYears": 5,
+      "zeroRate": 0.06
+    },
+    {
+      "tenorYears": 7,
+      "zeroRate": 0.0615
+    },
+    {
+      "tenorYears": 10,
+      "zeroRate": 0.063
+    },
+    {
+      "tenorYears": 30,
+      "zeroRate": 0.065
+    }
+  ]
+}
